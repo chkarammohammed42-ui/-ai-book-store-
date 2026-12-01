@@ -64,7 +64,7 @@ let cart=[],total=0,orders=0;
 const grid=document.getElementById('grid');
 books.forEach((b,i)=>{grid.innerHTML+=`<div class="card"><img src="${b[2]}"><h3>${b[0]}</h3><div class="price">${b[1]} درهم</div><button onclick="add(${i})">أضف للسلة 🛒</button></div>`});
 function add(i){cart.push(books[i]);total+=books[i][1];orders++;document.getElementById('cart').style.display='block';document.getElementById('cartText').innerText=`🛒 ${cart.length} كتاب - ${total} درهم `;document.getElementById('orders').innerText=orders;document.getElementById('profitVal').innerText=Math.floor(total*0.2)+" درهم عمولة";}
-function order(){let msg="سلام بغيت نطلب:%0A"+cart.map(b=>"- "+b[0]).join("%0A");window.open("https://wa.me/212600000000?text="+msg)}
+function order(){let msg="سلام بغيت نطلب:%0A"+cart.map(b=>"- "+b[0]).join("%0A");window.open("https://wa.me/+212679027689?text="+msg)}
 function addAff(){let n=document.getElementById('pName').value,l=document.getElementById('pLink').value,p=document.getElementById('pPrice').value;if(!n) return alert('كتب سميت المنتج');document.getElementById('affGrid').innerHTML+=`<div class="card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"><h3>${n}</h3><div class="price">${p}</div><a href="${l}" target="_blank"><button>شري دابا - بالعمولة 💰</button></a></div>`;alert('الوكيل نشر المنتج ✅');}
 function toggleChat(){let b=document.getElementById('chatBody');b.style.display=b.style.display=='block'?'none':'block'}
 function openChat(){document.getElementById('chatBody').style.display='block'}
