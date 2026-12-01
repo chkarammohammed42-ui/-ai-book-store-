@@ -3,89 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DUKKAN AI MARRAKECH | متجر الكتب والذكاء الاصطناعي</title>
+<title>DUKKAN AI MARRAKECH | 5 وكلاء ذكاء اصطناعي</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#f6f6f6}
-header{background:#111;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-header a{color:#fff;text-decoration:none;margin:0 8px;font-weight:bold}
-.hero{background:linear-gradient(135deg,#ff8a00,#ff3d00);color:#fff;padding:50px 20px;text-align:center}
-.hero h1{font-size:32px}
-.hero p{margin:15px 0}
-.btn{background:#111;color:#fff;padding:12px 20px;border-radius:25px;display:inline-block;text-decoration:none;font-weight:bold}
-.section{padding:25px 15px;max-width:1100px;margin:auto}
-.section h2{margin-bottom:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px}
-.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 2px 10px #0001;text-align:center;padding-bottom:12px}
-.card img{width:100%;height:200px;object-fit:cover}
-.card h3{font-size:15px;padding:8px}
+header{background:#111;color:#fff;padding:15px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:10}
+header a{color:#fff;text-decoration:none;margin:0 7px;font-weight:bold;font-size:14px}
+.hero{background:linear-gradient(135deg,#ff8a00,#ff3d00);color:#fff;padding:40px 15px;text-align:center}
+.btn{background:#111;color:#fff;padding:11px 18px;border-radius:25px;display:inline-block;text-decoration:none;font-weight:bold;margin:5px}
+.section{padding:20px 12px;max-width:1100px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0001;text-align:center;padding-bottom:10px}
+.card img{width:100%;height:180px;object-fit:cover}
+.card h3{font-size:14px;padding:7px}
 .price{color:#e65100;font-weight:bold}
-.card button{background:#ff6a00;color:#fff;border:0;padding:9px 15px;border-radius:20px;margin-top:8px;cursor:pointer}
-.cart{position:fixed;bottom:15px;left:15px;right:15px;background:#111;color:#fff;padding:15px;border-radius:15px;display:none;z-index:20}
-.cart button{background:#25D366;border:0;padding:10px 15px;border-radius:20px;font-weight:bold;cursor:pointer}
-.ai-box{background:#fff;border-radius:15px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.ai-box div{background:#fff3e0;padding:15px;border-radius:12px}
-@media(max-width:600px){.ai-box{grid-template-columns:1fr}}
+.card button,.agent button{background:#ff6a00;color:#fff;border:0;padding:8px 14px;border-radius:20px;cursor:pointer;margin:4px}
+.agent{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px}
+.agent b{font-size:16px}.on{color:green}.dash{background:#111;color:#fff;border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
+.dash div{background:#222;padding:12px;border-radius:10px}
+input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:10px}
+.chat{position:fixed;bottom:15px;right:15px;width:300px;max-width:90vw;background:#fff;border-radius:15px;box-shadow:0 5px 20px #0003;overflow:hidden;z-index:99}
+.chat-head{background:#111;color:#fff;padding:12px;cursor:pointer}
+.chat-body{padding:10px;display:none;max-height:250px;overflow:auto}
+.msg{background:#f1f1f1;padding:8px;border-radius:10px;margin:5px 0;font-size:14px}
+.cart{position:fixed;bottom:15px;left:15px;background:#111;color:#fff;padding:12px;border-radius:14px;z-index:99;display:none}
+@media(max-width:600px){.dash{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<header>
-<b>DUKKAN AI 🛍️</b>
-<nav><a href="#home">الرئيسية</a><a href="#ai">دكان AI</a><a href="#books">الكتب</a></nav>
-</header>
+<header><b>DUKKAN AI 🛍️</b><nav><a href="#home">الرئيسية</a><a href="#agents">الوكلاء</a><a href="#books">الكتب</a><a href="#aff">العروض</a><a href="#profit">أرباحي</a></nav></header>
 
 <div class="hero" id="home">
 <h1>DUKKAN AI MARRAKECH</h1>
-<p>متجرك الموحد: منتجات الذكاء الاصطناعي + أفضل الكتب الأكثر مبيعاً في المغرب</p>
-<a class="btn" href="#books">تسوق الكتب الآن 📚</a>
-<a class="btn" href="#ai" style="background:#fff;color:#111">اكتشف دكان AI 🤖</a>
+<p>5 وكلاء خدامين عليك - نتا غير شوف النتيجة والأرباح</p>
+<a class="btn" href="#books">تسوق الكتب 📚</a>
+<a class="btn" href="#profit" style="background:#fff;color:#111">شوف أرباحي 💰</a>
 </div>
 
-<div class="section" id="ai">
-<h2>🤖 دكان AI - خدماتنا</h2>
-<div class="ai-box">
-<div><h3>📱 إنشاء متاجر إلكترونية</h3><p>متجر كامل جاهز في يوم واحد</p></div>
-<div><h3>✍️ كتابة بالذكاء الاصطناعي</h3><p>محتوى، إعلانات، ووصف منتجات</p></div>
-<div><h3>🎨 تصميم شعارات وصور</h3><p>تصاميم احترافية لبراندك</p></div>
-<div><h3>📚 كتب رقمية وملخصات</h3><p>كتب مختارة بعناية توصلك فين ما كنتي</p></div>
+<div class="section" id="profit">
+<h2>💰 لوحة أرباحي - PayPal</h2>
+<div class="dash">
+<div><h3 id="visits">0</h3><p>عدد الزوار</p></div>
+<div><h3 id="orders">0</h3><p>عدد الطلبات</p></div>
+<div><h3 id="profitVal">0 درهم</h3><p>العمولة ديالك</p></div>
 </div>
-</div>
-
-<div class="section" id="books">
-<h2>📚 الكتب الأكثر مبيعاً</h2>
-<div class="grid" id="grid"></div>
+<p style="margin-top:10px;font-size:14px">حالة PayPal: <b style="color:orange">في انتظار الربط - غادي نربطو ملي توجد حسابك</b></p>
+<button onclick="alert('ملي توجد PayPal غادي نربطو هنا')" style="background:#0070ba;color:#fff;border:0;padding:10px 18px;border-radius:20px;margin-top:10px;cursor:pointer">ربط PayPal 💳</button>
 </div>
 
-<div class="cart" id="cart">
-<span id="cartText">السلة فارغة</span>
-<button onclick="order()">اطلب عبر واتساب ✅</button>
-</div>
-
-<script>
-const books=[
-["أسرار عقل المليونير",49,"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400"],
-["فن اللامبالاة",45,"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400"],
-["العادات الذرية",55,"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400"],
-["الأب الغني الأب الفقير",49,"https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=400"],
-["قوة عقلك الباطن",40,"https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=400"],
-["فكر تصبح غنيا",48,"https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400"],
-];
-let cart=[];
-const grid=document.getElementById('grid');
-books.forEach((b,i)=>{
-grid.innerHTML+=`<div class="card"><img src="${b[2]}"><h3>${b[0]}</h3><div class="price">${b[1]} درهم</div><button onclick="add(${i})">أضف للسلة 🛒</button></div>`;
-});
-function add(i){
-cart.push(books[i]);
-let total=cart.reduce((s,x)=>s+x[1],0);
-document.getElementById('cart').style.display='block';
-document.getElementById('cartText').innerText=`🛒 ${cart.length} كتاب - المجموع: ${total} درهم`;
-}
-function order(){
-let msg="سلام، بغيت نطلب من DUKKAN AI:%0A"+cart.map(b=>"- "+b[0]+" : "+b[1]+" درهم").join("%0A");
-window.open("https://wa.me/212600000000?text="+msg);
-}
-</script>
-</body>
-</html>
+<div class="section" id="agents">
+<h2>🤖 الوكلاء الخمسة - خدامين</h2>
+<div class="agent"><b>1. وكيل المساعد الذكي 💬</b> <span class="on">● خدام</span><p>كيجاوب الزبناء في الشات لتحت</p><button onclick="openChat()">جربو دابا</button></div>
+<div class="agent"><b>2. وكيل المبيعات 🛒</b> <span class="on">● خدام</span><p>كيقترح الكتاب المناسب لكل زبون</p><button onclick="alert('سولني في الشات: بغيت كتاب ديال الفلوس وغادي نقترح عليك')">جربو</button></div>
+<div class="agent"><b>3. وكيل التسويق والعمولة 💰</b> <span class="on">● خدام</span><p>كيجمع المنتجات من الشركات وينشرهم بالرابط ديالك باش تربح العمولة</p><button onclick="document.getElementById('aff').scrollIntoView()">شوف العروض</button></div>
+<div class="agent"><b>4. وكيل الطلبات والواتساب 📩</b> <span class="on">● خدام</span><p>كيجمع الطلبات وكيصيفطهم ليك واتساب</p></div>
+<div class="agent"><b>5. وكيل المحتوى ✍️</b> <span class="on">● خدام</span><p>كيكتب وصف وعناوين كتجيب المبيعات</p><button onclick="alert('وكيل المحتوى وجد ليك 10 عناوين جديدة اليوم')">شوف النتيجة</button></div>
+</div
