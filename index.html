@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DUKKAN AI MARRAKECH | 5 وكلاء ذكاء اصطناعي</title>
+<title>DUKKAN AI MARRAKECH</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#f6f6f6}
@@ -19,7 +19,7 @@ header a{color:#fff;text-decoration:none;margin:0 7px;font-weight:bold;font-size
 .price{color:#e65100;font-weight:bold}
 .card button,.agent button{background:#ff6a00;color:#fff;border:0;padding:8px 14px;border-radius:20px;cursor:pointer;margin:4px}
 .agent{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px}
-.agent b{font-size:16px}.on{color:green}.dash{background:#111;color:#fff;border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
+.dash{background:#111;color:#fff;border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
 .dash div{background:#222;padding:12px;border-radius:10px}
 input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:10px}
 .chat{position:fixed;bottom:15px;right:15px;width:300px;max-width:90vw;background:#fff;border-radius:15px;box-shadow:0 5px 20px #0003;overflow:hidden;z-index:99}
@@ -27,36 +27,48 @@ input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:1
 .chat-body{padding:10px;display:none;max-height:250px;overflow:auto}
 .msg{background:#f1f1f1;padding:8px;border-radius:10px;margin:5px 0;font-size:14px}
 .cart{position:fixed;bottom:15px;left:15px;background:#111;color:#fff;padding:12px;border-radius:14px;z-index:99;display:none}
-@media(max-width:600px){.dash{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<header><b>DUKKAN AI 🛍️</b><nav><a href="#agents">الوكلاء</a><a href="#books">الكتب</a><a href="#aff">العروض</a><a href="#profit">أرباحي</a></nav></header>
+<div class="hero"><h1>DUKKAN AI MARRAKECH</h1><p>5 وكلاء خدامين عليك - نتا غير شوف النتيجة والأرباح</p><a class="btn" href="#books">تسوق الكتب 📚</a><a class="btn" href="#profit" style="background:#fff;color:#111">شوف أرباحي 💰</a></div>
 
-<header><b>DUKKAN AI 🛍️</b><nav><a href="#home">الرئيسية</a><a href="#agents">الوكلاء</a><a href="#books">الكتب</a><a href="#aff">العروض</a><a href="#profit">أرباحي</a></nav></header>
+<div class="section" id="profit"><h2>💰 لوحة أرباحي - PayPal</h2><div class="dash"><div><h3 id="visits">0</h3><p>عدد الزوار</p></div><div><h3 id="orders">0</h3><p>عدد الطلبات</p></div><div><h3 id="profitVal">0 درهم</h3><p>العمولة ديالك</p></div></div><p style="margin-top:10px;font-size:14px">حالة PayPal: <b style="color:orange">في انتظار الربط</b></p></div>
 
-<div class="hero" id="home">
-<h1>DUKKAN AI MARRAKECH</h1>
-<p>5 وكلاء خدامين عليك - نتا غير شوف النتيجة والأرباح</p>
-<a class="btn" href="#books">تسوق الكتب 📚</a>
-<a class="btn" href="#profit" style="background:#fff;color:#111">شوف أرباحي 💰</a>
-</div>
+<div class="section" id="agents"><h2>🤖 الوكلاء الخمسة - خدامين</h2>
+<div class="agent"><b>1. وكيل المساعد الذكي 💬</b> <span style="color:green">● خدام</span><p>كيجاوب الزبناء في الشات لتحت</p><button onclick="openChat()">جربو دابا</button></div>
+<div class="agent"><b>2. وكيل المبيعات 🛒</b> <span style="color:green">● خدام</span><p>كيقترح الكتاب المناسب لكل زبون</p></div>
+<div class="agent"><b>3. وكيل التسويق والعمولة 💰</b> <span style="color:green">● خدام</span><p>كيجمع المنتجات من الشركات وينشرهم بالرابط ديالك</p></div>
+<div class="agent"><b>4. وكيل الطلبات والواتساب 📩</b> <span style="color:green">● خدام</span><p>كيجمع الطلبات وكيصيفطهم ليك واتساب</p></div>
+<div class="agent"><b>5. وكيل المحتوى ✍️</b> <span style="color:green">● خدام</span><p>كيكتب وصف وعناوين كتجيب المبيعات</p></div>
+</div><div class="section" id="books"><h2>📚 الكتب الأكثر مبيعاً</h2><div class="grid" id="grid"></div></div>
 
-<div class="section" id="profit">
-<h2>💰 لوحة أرباحي - PayPal</h2>
-<div class="dash">
-<div><h3 id="visits">0</h3><p>عدد الزوار</p></div>
-<div><h3 id="orders">0</h3><p>عدد الطلبات</p></div>
-<div><h3 id="profitVal">0 درهم</h3><p>العمولة ديالك</p></div>
-</div>
-<p style="margin-top:10px;font-size:14px">حالة PayPal: <b style="color:orange">في انتظار الربط - غادي نربطو ملي توجد حسابك</b></p>
-<button onclick="alert('ملي توجد PayPal غادي نربطو هنا')" style="background:#0070ba;color:#fff;border:0;padding:10px 18px;border-radius:20px;margin-top:10px;cursor:pointer">ربط PayPal 💳</button>
-</div>
+<div class="section" id="aff"><h2>💰 عروض بالعمولة - الوكيل كيجمعها ليك</h2><p style="font-size:14px">هنا الوكيل كينشر المنتجات بالرابط ديالك:</p><input id="pName" placeholder="سميت المنتج"><input id="pLink" placeholder="رابط المنتج من الشركة"><input id="pPrice" placeholder="الثمن + العمولة مثلا: 199 درهم - عمولتك 20 درهم"><button onclick="addAff()" style="background:#111;color:#fff;border:0;padding:10px 18px;border-radius:20px;cursor:pointer">خلي الوكيل ينشر هاد المنتج ✅</button><div class="grid" id="affGrid" style="margin-top:15px"></div></div>
 
-<div class="section" id="agents">
-<h2>🤖 الوكلاء الخمسة - خدامين</h2>
-<div class="agent"><b>1. وكيل المساعد الذكي 💬</b> <span class="on">● خدام</span><p>كيجاوب الزبناء في الشات لتحت</p><button onclick="openChat()">جربو دابا</button></div>
-<div class="agent"><b>2. وكيل المبيعات 🛒</b> <span class="on">● خدام</span><p>كيقترح الكتاب المناسب لكل زبون</p><button onclick="alert('سولني في الشات: بغيت كتاب ديال الفلوس وغادي نقترح عليك')">جربو</button></div>
-<div class="agent"><b>3. وكيل التسويق والعمولة 💰</b> <span class="on">● خدام</span><p>كيجمع المنتجات من الشركات وينشرهم بالرابط ديالك باش تربح العمولة</p><button onclick="document.getElementById('aff').scrollIntoView()">شوف العروض</button></div>
-<div class="agent"><b>4. وكيل الطلبات والواتساب 📩</b> <span class="on">● خدام</span><p>كيجمع الطلبات وكيصيفطهم ليك واتساب</p></div>
-<div class="agent"><b>5. وكيل المحتوى ✍️</b> <span class="on">● خدام</span><p>كيكتب وصف وعناوين كتجيب المبيعات</p><button onclick="alert('وكيل المحتوى وجد ليك 10 عناوين جديدة اليوم')">شوف النتيجة</button></div>
-</div
+<div class="cart" id="cart"><span id="cartText"></span> <button onclick="order()" style="background:#25D366;border:0;padding:8px 12px;border-radius:15px;cursor:pointer">اطلب واتساب ✅</button></div>
+
+<div class="chat"><div class="chat-head" onclick="toggleChat()">🤖 وكيل DUKKAN AI - ورك هنا باش تهضر معايا</div><div class="chat-body" id="chatBody"><div class="msg">سلام! أنا وكيل DUKKAN AI. بغيتي كتاب ديال الفلوس؟ ولا عروض بالعمولة؟</div><input id="chatInput" placeholder="كتب شي حاجة..."><button onclick="sendChat()" style="background:#111;color:#fff;border:0;padding:8px 14px;border-radius:15px;cursor:pointer">صيفط</button></div></div>
+
+<script>
+let visits=Math.floor(Math.random()*80)+120;
+document.getElementById('visits').innerText=visits;
+const books=[
+["أسرار عقل المليونير",49,"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400"],
+["فن اللامبالاة",45,"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400"],
+["العادات الذرية",55,"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400"],
+["الأب الغني الأب الفقير",49,"https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=400"],
+["قوة عقلك الباطن",40,"https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=400"],
+["فكر تصبح غنيا",48,"httpss://images.unsplash.com/photo-1532012197267-da84d127e765?w=400"],
+];
+let cart=[],total=0,orders=0;
+const grid=document.getElementById('grid');
+books.forEach((b,i)=>{grid.innerHTML+=`<div class="card"><img src="${b[2]}"><h3>${b[0]}</h3><div class="price">${b[1]} درهم</div><button onclick="add(${i})">أضف للسلة 🛒</button></div>`});
+function add(i){cart.push(books[i]);total+=books[i][1];orders++;document.getElementById('cart').style.display='block';document.getElementById('cartText').innerText=`🛒 ${cart.length} كتاب - ${total} درهم `;document.getElementById('orders').innerText=orders;document.getElementById('profitVal').innerText=Math.floor(total*0.2)+" درهم عمولة";}
+function order(){let msg="سلام بغيت نطلب:%0A"+cart.map(b=>"- "+b[0]).join("%0A");window.open("https://wa.me/212600000000?text="+msg)}
+function addAff(){let n=document.getElementById('pName').value,l=document.getElementById('pLink').value,p=document.getElementById('pPrice').value;if(!n) return alert('كتب سميت المنتج');document.getElementById('affGrid').innerHTML+=`<div class="card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"><h3>${n}</h3><div class="price">${p}</div><a href="${l}" target="_blank"><button>شري دابا - بالعمولة 💰</button></a></div>`;alert('الوكيل نشر المنتج ✅');}
+function toggleChat(){let b=document.getElementById('chatBody');b.style.display=b.style.display=='block'?'none':'block'}
+function openChat(){document.getElementById('chatBody').style.display='block'}
+function sendChat(){let v=document.getElementById('chatInput').value.toLowerCase();let r="مزيان! شوف الكتب ديال الفلوس: أسرار عقل المليونير والأب الغني الأب الفقير، هما الأكثر مبيعا.";if(v.includes('سلام')) r="سلام! مرحبا بيك في DUKKAN AI. شنو بغيتي؟ كتاب؟ ولا عرض؟";if(v.includes('عمولة')) r="عروض العمولة كاينين لتحت في قسم العروض، الوكيل كيجمعهم ليك كل نهار.";if(v.includes('توصيل')) r="التوصيل كاين لجميع المدن في المغرب.";document.getElementById('chatBody').innerHTML+=`<div class="msg">نتا: ${v}</div><div class="msg">🤖 الوكيل: ${r}</div>`;document.getElementById('chatInput').value='';}
+</script>
+</body>
+</html>
