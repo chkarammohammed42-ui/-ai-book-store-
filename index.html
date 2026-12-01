@@ -69,14 +69,14 @@ function addAff(){let n=document.getElementById('pName').value,l=document.getEle
 function toggleChat(){let b=document.getElementById('chatBody');b.style.display=b.style.display=='block'?'none':'block'}
 function openChat(){document.getElementById('chatBody').style.display='block'}
 function sendChat(){let v=document.getElementById('chatInput').value.toLowerCase();let r="مزيان! شوف الكتب ديال الفلوس: أسرار عقل المليونير والأب الغني الأب الفقير، هما الأكثر مبيعا.";if(v.includes('سلام')) r="سلام! مرحبا بيك في DUKKAN AI. شنو بغيتي؟ كتاب؟ ولا عرض؟";if(v.includes('عمولة')) r="عروض العمولة كاينين لتحت في قسم العروض، الوكيل كيجمعهم ليك كل نهار.";if(v.includes('توصيل')) r="التوصيل كاين لجميع المدن في المغرب.";document.getElementById('chatBody').innerHTML+=`<div class="msg">نتا: ${v}</div><div class="msg">🤖 الوكيل: ${r}</div>`;document.getElementById('chatInput').value='';}
+
 </script>
-</body><script>
+<script>
 if(!location.search.includes('admin=Chkaram123')){
   document.querySelectorAll('a').forEach(a=>{ if(a.textContent.includes('أرباحي')) a.style.display='none' });
-  let btns = document.querySelectorAll('button');
-  btns.forEach(b=>{ if(b.textContent.includes('أرباحي')) b.style.display='none' });
-  let prof = document.getElementById('profits');
+  let prof = document.getElementById('profit');
   if(prof) prof.style.display='none';
 }
 </script>
+</body>
 </html>
