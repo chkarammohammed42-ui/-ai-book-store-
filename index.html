@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة الذكاء الاصطناعي | كتب رقمية</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:white}
+header{background:#1e293b;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px;color:#38bdf8}
+header p{font-size:13px;color:#cbd5e1}
+.hero{text-align:center;padding:30px 15px;background:linear-gradient(135deg,#0ea5e9,#7c3aed)}
+.hero h2{font-size:26px;margin-bottom:10px}
+.hero p{font-size:15px;opacity:.9}
+.hero button{margin-top:15px;padding:12px 25px;border:none;border-radius:25px;background:white;color:#7c3aed;font-weight:bold;font-size:16px}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.book{background:white;color:#111;border-radius:15px;overflow:hidden;padding-bottom:12px;text-align:center}
+.book img{width:100%;height:150px;object-fit:cover}
+.book h3{font-size:15px;padding:8px 5px 3px}
+.book p{font-size:12px;color:#64748b;padding:0 8px}
+.price{color:#16a34a;font-weight:bold;font-size:17px;margin:8px 0}
+.book button{background:#0ea5e9;color:white;border:none;padding:10px 18px;border-radius:20px;font-weight:bold}
+.book button.added{background:#16a34a}
+.cart{position:fixed;bottom:15px;left:15px;right:15px;background:#16a34a;padding:15px;border-radius:15px;text-align:center;font-weight:bold;display:none}
+footer{text-align:center;padding:20px;color:#94a3b8;font-size:13px;padding-bottom:90px}
+@media(min-width:700px){.books{grid-template-columns:1fr 1fr 1fr 1fr;max-width:1000px;margin:auto}}
+</style>
+</head>
+<body>
+<header><h1>📚 مكتبة الذكاء الاصطناعي</h1><p>أفضل الكتب الرقمية لتعلم AI و الربح منه</p></header>
+<div class="hero">
+<h2>تعلم الذكاء الاصطناعي من الصفر للاحتراف</h2>
+<p>كتب عملية + أمثلة حقيقية + تحديثات مجانية</p>
+<button onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})">تصفح الكتب 👇</button>
+</div>
+<div class="books" id="books">
+<div class="book"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500"><h3>دليل ChatGPT الشامل</h3><p>كيف تربح من ChatGPT خطوة بخطوة</p><div class="price">49 درهم <del style="color:#999;font-size:13px">99 درهم</del></div><button onclick="buy(this,'دليل ChatGPT الشامل')">أضف للسلة 🛒</button></div>
+<div class="book"><img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=500"><h3>أسرار Midjourney</h3><p>تعلم صناعة صور احترافية وبيعها</p><div class="price">59 درهم <del style="color:#999;font-size:13px">119 درهم</del></div><button onclick="buy(this,'أسرار Midjourney')">أضف للسلة 🛒</button></div>
+<div class="book"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500"><h3>الربح من الذكاء الاصطناعي</h3><p>10 طرق مجربة للربح من AI في 2026</p><div class="price">39 درهم <del style="color:#999;font-size:13px">79 درهم</del></div><button onclick="buy(this,'الربح من الذكاء الاصطناعي')">أضف للسلة 🛒</button></div>
+<div class="book"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=500"><h3>تعلم البرمجة بالذكاء الاصطناعي</h3><p>اصنع مواقع وتطبيقات بدون خبرة</p><div class="price">69 درهم <del style="color:#999;font-size:13px">129 درهم</del></div><button onclick="buy(this,'تعلم البرمجة بالذكاء الاصطناعي')">أضف للسلة 🛒</button></div>
+</div>
+<div class="cart" id="cart" onclick="checkout()">🛒 عندك <span id="count">0</span> كتب في السلة - اضغط للطلب عبر واتساب</div>
+<footer>© 2026 مكتبة الذكاء الاصطناعي - جميع الحقوق محفوظة<br>الدفع عند الاستلام أو عبر واتساب</footer>
+<script>
+let cart=[];
+function buy(btn,name){
+if(cart.includes(name)) return;
+cart.push(name);
+btn.textContent="تمت الإضافة ✅";
+btn.classList.add("added");
+document.getElementById("count").textContent=cart.length;
+document.getElementById("cart").style.display="block";
+}
+function checkout(){
+let msg="سلام عليكم، بغيت نشري هاد الكتب:%0A"+cart.join("%0A- ");
+window.open("https://wa.me/212600000000?text="+msg,"_blank");
+}
+</script>
+</body>
+</html>
